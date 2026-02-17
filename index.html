@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftCart</title>
+
+<!-- added fonts -->
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+ <!-- tailwind and daisyUI -->
+      <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="stylesheet" href="/style/style.css">
+
+<!-- font ausome -->
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<body>
+    <header>
+        <div class="navbar bg-base-100 shadow-sm sm:px-24 lg:px-28 mx-auto px-5">
+  <div class="navbar-start">
+    <div class="dropdown">
+      <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
+      </div>
+      <ul
+        tabindex="-1"
+        class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow gap-2 text-gray-600 font-semibold">
+       
+      <li><a href="#" class="nav-link active" data-nav="home">Home</a></li>
+   <li><a href="#" class="nav-link" data-nav="products">Products</a></li>
+   <li><a href="#" class="nav-link" data-nav="about">About</a></li>
+   <li><a href="#" class="nav-link" data-nav="contact">Contact</a></li>
+      </ul>
+    </div>
+    <h1 class="text-[#570DF8] text-xl font-bold">SwiftCart</h1>
+  </div>
+  <div class="navbar-center hidden lg:flex">
+    <ul class="menu menu-horizontal px-1 gap-5 text-gray-600 font-semibold ">
+    <li><a href="#" class="nav-link active" data-nav="home">Home</a></li>
+   <li><a href="#" class="nav-link" data-nav="products">Products</a></li>
+   <li><a href="#" class="nav-link" data-nav="about">About</a></li>
+   <li><a href="#" class="nav-link" data-nav="contact">Contact</a></li>
+    </ul>
+  </div>
+  <div class="navbar-end">
+    <!-- <a class="btn">Button</a> -->
+     <!-- shopping card btn start -->
+
+
+    <div class="dropdown dropdown-end">
+      <div tabindex="0" role="button" class="btn btn-ghost btn-circle">
+        <div class="indicator">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /> </svg>
+          <span class="badge badge-sm indicator-item">0</span>
+        </div>
+      </div>
+      <div
+        tabindex="0"
+        class="card card-compact dropdown-content bg-base-100 z-1 mt-3 w-80 shadow">
+        <div class="card-body">
+          <h2 class="text-lg font-bold">Shopping Cart</h2>
+          <div id="cart-items-list" class="space-y-3 max-h-60 overflow-y-auto">
+            <!-- Cart items will be displayed here -->
+          </div>
+          <span class="text-lg font-bold">Items: <span id="cart-items-count">0</span></span>
+          <span class="text-info">Subtotal: $<span id="cart-total">0.00</span></span>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-block">View cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+ 
+
+
+     <!-- shopping card btn end -->
+  </div>
+</div>
+    </header>
+
+    <!-- Banner Section -->
+     <section class="banner-section">
+        <div class="banner-content">
+            <h1 class="text-4xl font-bold text-white">Best Collection For You</h1>
+            <p class="text-white mb-6">Discover the latest trends in fashion, electronics, and more. Shop with confidence and style at SwiftCart.</p>
+            <button class="btn btn-primary rounded-lg border-none bg-[#570DF8] shadow-none text-white mr-[350px]">Shop Now</button>
+        </div>
+     </section>
+
+     <!-- who Chose us section -->
+      <section class="facilities mx-auto text-center bg-gray-50 pb-16">
+        <h1 class="pt-10 mb-2 text-xl font-extrabold">Why Choose Us</h1>
+        <p class="text-gray-600 font-semibold mb-10">We provide the best shopping experience with top-notch services</p>
+        <!-- facility card -->
+         <div class="facility-card-container lg:px-28 grid lg:grid-cols-4 md:grid-cols-2 sm:px-5 gap-10">
+           <!-- f-1 -->
+             <div class="p-5 bg-white rounded-lg">
+               <img class="w-16 border-white border-3 rounded-lg mt-[-50px]" src="https://i.ibb.co.com/HTTw4Mrc/image.png" alt="">
+                <h2 class="font-bold text-left py-5">Fast Delivery</h2>
+                <p class="text-gray-600 text-left">Get your orders delivered to your doorstep quickly and efficiently.</p>
+            </div>
+            <!-- f2 -->
+              <div class="p-5 bg-white rounded-lg">
+               <img class="w-16 border-white border-3 rounded-lg mt-[-50px]" src="https://i.ibb.co.com/qFMfHbQX/image.png" alt="">
+                <h2 class="font-bold text-left py-5">24/7 Support</h2>
+                <p class="text-gray-600 text-left">Our support team is available around the clock to assist you.</p>
+            </div>
+            <!-- f3 -->
+              <div class="p-5 bg-white rounded-lg">
+               <img class="w-16 border-white border-3 rounded-lg mt-[-50px]" src="https://i.ibb.co.com/xKyB203Y/image.png" alt="">
+                <h2 class="font-bold text-left py-5">Secure Payment</h2>
+                <p class="text-gray-600 text-left">Experience safe and secure transactions with our encrypted payment system.</p>
+            </div>
+            <!-- f4 -->
+              <div class="p-5 bg-white rounded-lg">
+               <img class="w-16 border-white border-3 rounded-lg mt-[-50px]" src="https://i.ibb.co.com/spwBdM51/image.png" alt="">
+                <h2 class="font-bold text-left py-5">Easy Return</h2>
+                <p class="text-gray-600 text-left">Not satisfied? Return your products easily within 30 days.</p>
+            </div>
+         </div>
+
+      </section>
+
+      <!-- Trending Now Section -->
+      <section class="trending-section mx-auto py-16 px-5" id="trending-section">
+        <h1 class="text-3xl text-center my-10 font-bold">Trending Now</h1>
+        <div id="trending-container" class="card-container mx-auto px-28 grid md:grid-cols-2 gap-5 lg:grid-cols-3 justify-center text-center items-center">
+            <!-- trending cards will be loaded here -->
+        </div>
+      </section>
+
+      <!-- Our Products -->
+       <section class="products">
+<h1 class="text-2xl text-center my-10 font-bold">Our Products</h1>
+
+<!-- category button -->
+    <div class="categories my-10 grid md:grid-cols-5 md:justify-center text-center mx-auto gap-5 md:px-[200px] lg:px-[500px] grid-cols-3 items-center " id="categories">
+
+</div>
+
+
+<!-- card section -->
+<div id="cards-container" class="card-container mx-auto px-28 grid md:grid-cols-2 gap-5 lg:grid-cols-3 justify-center text-center items-center">
+    <!-- single cards -->
+
+
+</div>
+       </section>
+
+      <!-- About Page -->
+      <section class="about-section" id="about-section">
+        <div class="h-screen flex items-center justify-center">
+          <h1 class="text-3xl font-bold text-gray-500">About page ! NO DATA</h1>
+        </div>
+      </section>
+
+      <!-- Contact Page -->
+      <section class="contact-section" id="contact-section">
+        <div class="h-screen flex items-center justify-center">
+          <h1 class="text-3xl font-bold text-gray-500">Contact page ! NO DATA</h1>
+        </div>
+      </section>
+
+
+
+
+
+    <script src="script/index.js"></script>
+    
+    <!-- Product Details Modal -->
+    <dialog id="my_modal_1" class="modal">
+      <div class="modal-box w-11/12 max-w-2xl">
+        <h3 class="text-2xl font-bold mb-4" id="modal-title">Product Details</h3>
+        
+        <div class="flex gap-6">
+          <div class="flex-1">
+            <img id="modal-image" src="" alt="Product" class="w-full max-w-sm object-contain">
+          </div>
+          
+          <div class="flex-1">
+            <p class="text-gray-600 mb-4" id="modal-description"></p>
+            <p class="text-lg font-semibold mb-2">Category: <span class="text-purple-600" id="modal-category"></span></p>
+            <p class="text-2xl font-bold mb-2">Price: $<span id="modal-price"></span></p>
+            <p class="text-lg mb-4"><i class="fa-solid fa-star text-yellow-400"></i> <span id="modal-rating"></span></p>
+          </div>
+        </div>
+        
+        <div class="modal-action">
+          <form method="dialog">
+            <button class="btn">Close</button>
+          </form>
+        </div>
+      </div>
+    </dialog>
+
+
+
+    <!-- trending now section -->
+     <section class="trending">
+
+     </section>
+
+
+
+     <footer class="bg-[#242D3B] p-10 px-28 ">
+        <div class="md:flex justify-between gap-10 border-b pb-2 border-b-gray-400">
+           <div class="md:w-[30%]">
+             <h1 class="text-[#570DF8] text-xl font-bold mb-3">SwiftCart</h1>
+          <p class="text-gray-400">You one-stop shop for all your fashion and lifestyle needs. Quality products, fast delivery, and excellent support.</p>
+           </div>
+           <!-- link -->
+           <div class="my-2">
+            <p class="text-gray-300 ">Quick Links</p>
+            <ul>
+              <li><a href="#home-section" class="text-gray-400 hover:text-white">Home</a></li>
+              <li><a href="#products-section" class="text-gray-400 hover:text-white">Products</a></li>
+              <li><a href="#about-section" class="text-gray-400 hover:text-white">About</a></li>
+              <li><a href="#contact-section" class="text-gray-400 hover:text-white">Contact</a></li>
+            </ul>
+           </div>
+           <!-- support -->
+            <div class="my-4">
+            <p class="text-gray-300">Support</p>
+            <ul>
+              <li><a href="#home-section" class="text-gray-400 hover:text-white">FAQ</a></li>
+              <li><a href="#products-section" class="text-gray-400 hover:text-white">Shipping</a></li>
+              <li><a href="#about-section" class="text-gray-400 hover:text-white">Returns</a></li>
+              <li><a href="#contact-section" class="text-gray-400 hover:text-white">Privacy Policy</a></li>
+            </ul>
+           </div>
+           <!-- btns -->
+            <div>
+              <p class="text-gray-300">SUSCRIBE TO OUR NEWSLETTER</p>
+              <p class="text-gray-400 my-3 text-sm">The Latest news, articles, and resources, sent to your inbox weekly.</p>
+              <div class="md:flex gap-3 w-[20%]">
+                <input class="bg-white p-2 my-2 rounded-lg" type="email" name="email" placeholder="Enter your email" id="">
+                <button class="hover:text-red-200 p-2 rounded-lg bg-[#570DF8] border-none text-white ">Subscribe</button>
+              </div>
+            </div>
+        </div>
+
+        </div>
+        <!-- next part -->
+        <div class="md:flex md:flex-row-reverse justify-between my-10 gap-5 ">
+          
+          <div class="flex gap-3">
+           <a class="text-gray-400 hover:text-gray-100" href="https://www.facebook.com/"><i class="fa-brands fa-facebook-f"></i></a>
+           <a class="text-gray-400 hover:text-gray-100" href="https://twitter.com/"><i class="fa-brands fa-twitter"></i></a>
+           <a class="text-gray-400 hover:text-gray-100" href="https://www.instagram.com/"><i class="fa-brands fa-instagram"></i></a>
+           <a class="text-gray-400 hover:text-gray-100" href="https://www.linkedin.com/"><i class="fa-brands fa-linkedin-in"></i></a>
+           <a class="text-gray-400 hover:text-gray-100" href="mailto:contact@swiftcart.com"><i class="fa-regular fa-envelope"></i></a>
+          </div>
+          <h1 class="text-gray-400 my-3 text-sm"><i class="fa-regular fa-copyright"></i> 2025 SwiftCart, Inc. All rights reserved.</h1>
+          </div>
+     </footer>
+</body>
+</html>
